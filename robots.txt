@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://safeverse-lab.app/sitemap.xml

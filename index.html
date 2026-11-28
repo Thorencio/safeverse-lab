@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safeverse Lab</title>
+<meta name="description" content="Safeverse Lab: laboratorio de desarrollo de aplicaciones para salud, docencia, educación y productividad.">
+<link rel="canonical" href="https://safeverse-lab.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e3b57">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://safeverse-lab.app/">
+<meta property="og:title" content="Safeverse Lab">
+<meta property="og:description" content="Laboratorio de desarrollo de aplicaciones e inteligencia artificial para salud, deporte, docencia, educación y trabajo diario.">
+<meta property="og:locale" content="es_CL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un laboratorio serio pero cercano; habla claro, en español de Chile, sin promesas infladas.
+   IDEA: la hoja de registro de un laboratorio de movimiento: cada proyecto es un experimento con su estado.
+   PICTURE: la "S" de Safeverse dibujada como un esqueleto de MediaPipe: articulaciones, línea de plomada y un ángulo medido.
+   COLOUR and TYPE: blanco, tinta azul profunda, la degradación verde-turquesa-azul del logo; Archivo ancho + Atkinson Hyperlegible.
+   LAYOUT: portada con la S grande, catálogo filtrable por área, proceso en 4 pasos, capacidades, contacto. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#061a24);--bg2:light-dark(#eef7f5,#0a2532);--ink:light-dark(#0a2230,#e6f2f1);
+ --soft:light-dark(#4a6270,#9db6bf);--line:light-dark(#d5e5e2,#18394a);
+ --g1:#25de9c;--g2:#0fc6a2;--g3:#1e7fb8;--deep:light-dark(#0e3b57,#0b3146);
+ --acc:light-dark(#0b7f8a,#3fe3b1);--card:light-dark(#ffffff,#0b2633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:750;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:700;font-stretch:100%}
+p{margin:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lede{font-size:19px;color:var(--soft);max-width:58ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px Archivo,sans-serif;font-stretch:115%}
+.brand svg{width:20px;height:28px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15.5px}
+nav a:hover{background:var(--bg2)}
+@media(max-width:700px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(32px,5vw,72px)}
+.hero h1{margin:18px 0 22px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);background:var(--bg2);padding:6px 12px;border-radius:999px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--g1);box-shadow:0 0 0 4px color-mix(in srgb,var(--g1) 25%,transparent)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--deep);color:#fff}
+.btn.pri:hover{background:var(--g3)}
+.btn.sec{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.sec:hover{border-color:var(--g2)}
+.facts{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.facts b{display:block;font:800 30px Archivo,sans-serif;color:var(--ink)}
+.pic{position:relative;aspect-ratio:1/1.02;background:linear-gradient(160deg,var(--bg2),var(--bg));border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic .grid line{stroke:var(--line);stroke-width:1}
+.pic text{font:700 15px "Atkinson Hyperlegible",sans-serif;fill:var(--ink)}
+.pic .sm{font-size:13px;fill:var(--soft);font-weight:400}
+.draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.8s .2s cubic-bezier(.6,0,.2,1) forwards}
+.joint{opacity:0;animation:pop .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.joint{animation:none;opacity:1}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px;width:100%;justify-self:center}}
+
+/* áreas + proyectos */
+.alt{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.head p{max-width:52ch;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip span{color:var(--soft);margin-left:6px}.chip[aria-pressed=true] span{color:#cfe9ec}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.proj{background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+.proj.big{grid-column:span 2;background:var(--deep);color:#eaf6f5;border:0;position:relative;overflow:hidden}
+.proj.big p,.proj.big .meta{color:#bfdbe0}.proj.big .bits li{background:rgba(255,255,255,.1);color:#eaf6f5}
+.proj.big a{color:var(--g1)}
+.proj.big::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(37,222,156,.35),transparent 70%)}
+@media(max-width:760px){.proj.big{grid-column:auto}}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.status i{width:9px;height:9px;border-radius:50%}
+.s-uso i{background:var(--g1)}.s-val i{background:#f2b33d}.s-pro i{background:var(--g3)}.s-per i{background:#b37fe0}
+.proj p{color:var(--soft);font-size:16px}
+.meta{font-size:14px;color:var(--soft)}
+.bits{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.bits li{font-size:13.5px;padding:3px 10px;border-radius:6px;background:var(--bg2);color:var(--ink)}
+.proj .foot{margin-top:auto;padding-top:6px;font-size:15px}
+.empty{padding:32px;text-align:center;color:var(--soft)}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-top:40px;border-top:2px solid var(--ink)}
+.steps li{list-style:none;padding:24px 22px 8px 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff;font:800 18px Archivo,sans-serif;margin:-45px 0 18px}
+.steps h3{margin-bottom:8px}.steps p{color:var(--soft);font-size:16px}
+.steps ol{padding:0}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:24px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* principios y capacidades */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.princ{margin-top:28px;display:grid;gap:22px}
+.princ div{padding-left:20px;border-left:3px solid var(--g2)}
+.princ p{color:var(--soft);font-size:16px;margin-top:4px}
+.caps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:28px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cap b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:4px}
+.cap span{font-size:14.5px;color:var(--soft)}
+@media(max-width:480px){.caps{grid-template-columns:minmax(0,1fr)}}
+
+/* contacto */
+.contact{background:var(--deep);color:#eaf6f5}
+.contact .lede{color:#bfdbe0}
+.contact form{display:grid;gap:14px;background:rgba(255,255,255,.06);padding:clamp(20px,3vw,32px);border-radius:22px}
+label{font-size:15px;font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.18);color:#fff;min-height:48px}
+select option{color:#0a2230}
+textarea{min-height:120px;resize:vertical}
+input:focus,select,textarea:focus{border-color:var(--g1)}
+.err{color:#ffb4a8;font-size:14.5px;min-height:1.2em}
+.out{display:none;background:#fff;color:#0a2230;border-radius:14px;padding:18px;gap:10px}
+.out.on{display:grid}
+.out pre{white-space:pre-wrap;margin:0;font:15px/1.5 "Atkinson Hyperlegible",sans-serif;background:#eef7f5;padding:12px;border-radius:8px}
+.contact .btn.pri{background:var(--g1);color:#062a22}
+.contact .btn.pri:hover{background:#5bf0bb}
+
+/* IA */
+.ia-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:36px}
+@media(max-width:860px){.ia-top{grid-template-columns:minmax(0,1fr)}}
+.ia-note{background:var(--bg2);border-radius:18px;padding:20px 22px;font-size:16px;color:var(--soft)}
+.ia-note b{color:var(--ink)}
+.svc{border-top:2px solid var(--ink)}
+.svc>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.8fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc p{color:var(--soft);font-size:16px}
+.svc .use{font-size:15px}
+.svc .use b{display:block;font-size:13.5px;color:var(--soft);font-weight:400;margin-bottom:2px}
+@media(max-width:760px){.svc>div{grid-template-columns:minmax(0,1fr);gap:8px}}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#inicio" aria-label="Safeverse Lab, inicio">
+  <svg viewBox="0 0 28 40" aria-hidden="true"><defs><linearGradient id="lg" x1=".35" y1=".05" x2=".7" y2="1"><stop offset="0" stop-color="#25DE9C"/><stop offset=".5" stop-color="#0FC6A2"/><stop offset="1" stop-color="#1E7FB8"/></linearGradient></defs><polyline points="20.5,7 7,15.3 21.2,25 7.2,33.3" fill="none" stroke="url(#lg)" stroke-width="9.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Safeverse Lab</a>
+ <nav aria-label="Secciones">
+  <a href="#proyectos">Proyectos</a><a href="#ia">Inteligencia artificial</a><a href="#proceso">Cómo trabajamos</a><a href="#capacidades">Capacidades</a><a href="#contacto">Contacto</a>
+ </nav>
+</div></header>
+
+<main id="inicio">
+<section class="band wrap hero">
+ <div>
+  <span class="tag"><i></i>Laboratorio de desarrollo · Chile</span>
+  <h1>Aplicaciones e inteligencia artificial que la gente usa</h1>
+  <p class="lede">Safeverse Lab es un centro de desarrollo de software. Diseñamos, prototipamos y llevamos a producción aplicaciones y soluciones de inteligencia artificial para salud, deporte, docencia, educación y trabajo diario, probadas con sus usuarios reales.</p>
+  <div class="ctas">
+   <a class="btn pri" href="#proyectos">Ver proyectos</a>
+   <a class="btn sec" href="#contacto">Proponer un proyecto</a>
+  </div>
+  <div class="facts" id="facts"></div>
+ </div>
+ <div class="pic" role="img" aria-label="La S de Safeverse dibujada como un esqueleto de análisis de movimiento, con articulaciones, una línea de plomada y un ángulo medido de 38 grados">
+  <svg viewBox="0 0 500 510" aria-hidden="true">
+   <defs>
+    <linearGradient id="hg" x1=".35" y1=".05" x2=".7" y2="1"><stop offset="0" stop-color="#25DE9C"/><stop offset=".5" stop-color="#0FC6A2"/><stop offset="1" stop-color="#1E7FB8"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0e3b57" flood-opacity=".22"/></filter>
+   </defs>
+   <g class="grid" id="grid"></g>
+   <line x1="250" y1="30" x2="250" y2="480" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 7"/>
+   <text x="258" y="50" class="sm">línea de plomada</text>
+   <polyline class="draw" filter="url(#sh)" points="330,105 160,210 340,330 162,435" fill="none" stroke="url(#hg)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+   <polyline points="330,105 160,210 340,330 162,435" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+   <path d="M 207 181 A 55 55 0 0 0 206 241" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+   <text x="222" y="219" style="font-size:20px">38°</text>
+   <g id="joints"></g>
+   <g id="labels"></g>
+  </svg>
+ </div>
+</section>
+
+<section class="band alt" id="proyectos"><div class="wrap">
+ <div class="head">
+  <h2>Proyectos del laboratorio</h2>
+  <p>Cada proyecto nace de un problema concreto de la consulta, la cancha, el aula o el trabajo diario. Filtra por línea de trabajo.</p>
+ </div>
+ <div class="chips" id="chips" role="group" aria-label="Filtrar proyectos por línea"></div>
+ <div class="list" id="list" aria-live="polite"></div>
+</div></section>
+
+<section class="band wrap" id="ia">
+ <div class="ia-top">
+  <div><h2>Desarrollo en inteligencia artificial</h2>
+  <p class="lede" style="margin-top:14px">Integramos IA donde aporta valor medible: en la consulta, en el aula y en la oficina. No es una promesa a futuro: ya funciona dentro de nuestros propios productos.</p></div>
+  <div class="ia-note"><b>IA responsable.</b> Procesamos en el dispositivo cuando es posible, mantenemos a una persona a cargo de las decisiones y dejamos claro qué hace el modelo y qué no. En salud, nuestras herramientas apoyan el juicio profesional, no lo reemplazan.</div>
+ </div>
+ <div class="svc" id="svc"></div>
+</section>
+
+<section class="band alt" id="proceso">
+ <div class="wrap"><h2>Cómo trabajamos</h2>
+ <p class="lede" style="margin-top:14px">Del problema a la herramienta en uso, con entregas cortas que se pueden probar desde la primera semana.</p>
+ <ol class="steps">
+  <li><h3>Entender el problema</h3><p>Partimos en terreno: la consulta, la cancha, la sala de clases o el equipo que tiene el problema. Definimos qué tiene que resolver la herramienta y cómo sabremos que funciona.</p></li>
+  <li><h3>Prototipo que se abre</h3><p>Un primer prototipo funcional, muchas veces un solo archivo que se abre en el navegador, sin instalar nada ni crear cuentas.</p></li>
+  <li><h3>Validar con usuarios</h3><p>Lo prueban profesionales, deportistas, estudiantes o pacientes simulados. Medimos, corregimos y dejamos pruebas automáticas para la lógica crítica.</p></li>
+  <li><h3>Llevar a producción</h3><p>Publicación en la web (Vercel), cuentas y datos (Supabase o Firebase), app instalable en el celular y documentación para quien la mantenga.</p></li>
+ </ol></div>
+</section>
+
+<section class="band" id="capacidades"><div class="wrap two">
+ <div>
+  <h2>Lo que cuidamos en cada proyecto</h2>
+  <div class="princ">
+   <div><h3>Privacidad desde el diseño</h3><p>Si una app puede procesar en el dispositivo, lo hace. En Safeverse ninguna foto ni video del paciente sale del celular.</p></div>
+   <div><h3>Lógica verificada</h3><p>Los motores de cálculo se prueban con tests. El de Safeverse se contrastó con 400 esqueletos sintéticos contra el script original en Python.</p></div>
+   <div><h3>Hecho para su contexto</h3><p>En español, con la escala de notas chilena, previsión Fonasa o Isapre y los flujos reales de cada institución.</p></div>
+   <div><h3>Simple de usar y de mantener</h3><p>Sin instalaciones cuando no hacen falta, funcionamiento sin internet donde sirve y documentación paso a paso.</p></div>
+  </div>
+ </div>
+ <div>
+  <h2>Capacidades técnicas</h2>
+  <div class="caps" id="caps"></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap two">
+ <div>
+  <h2>¿Tienes una idea o un problema que resolver?</h2>
+  <p class="lede" style="margin-top:16px">Cuéntanos qué necesitas. Puede ser una herramienta para tu equipo clínico o deportivo, un recurso docente, una app para tu institución o un prototipo para validar una idea.</p>
+  <p style="margin-top:26px;color:#bfdbe0">Escríbenos directamente a</p>
+  <p style="margin-top:4px"><a href="mailto:contacto@safeverse-lab.app" style="color:var(--g1);font:700 clamp(22px,3vw,30px) Archivo,sans-serif;text-decoration:none;overflow-wrap:anywhere">contacto@safeverse-lab.app</a></p>
+ </div>
+ <form id="form" novalidate>
+  <label for="f-name">Nombre<input id="f-name" name="name" autocomplete="name" required></label>
+  <label for="f-mail">Correo<input id="f-mail" name="mail" type="email" autocomplete="email" required></label>
+  <label for="f-type">Tipo de proyecto<select id="f-type" name="type">
+   <option>Salud y rehabilitación</option><option>Deporte y rendimiento</option><option>Docencia clínica</option><option>Educación</option><option>Productividad</option><option>Inteligencia artificial</option><option>Otro</option></select></label>
+  <label for="f-msg">¿Qué te gustaría construir?<textarea id="f-msg" name="msg" required></textarea></label>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn pri" type="submit">Preparar mensaje</button>
+  <div class="out" id="out">
+   <b>Tu mensaje está listo. Envíalo a contacto@safeverse-lab.app</b>
+   <pre id="outText"></pre>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn sec" id="mail" href="mailto:contacto@safeverse-lab.app" style="color:#0a2230">Abrir en mi correo</a><button class="btn sec" type="button" id="copy" style="color:#0a2230">Copiar mensaje</button><span id="copied" style="font-size:14.5px"></span></div>
+  </div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Safeverse Lab · Laboratorio de desarrollo de aplicaciones</span><a href="mailto:contacto@safeverse-lab.app">contacto@safeverse-lab.app</a></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AREAS=['Salud y rehabilitación','Deporte y rendimiento','Docencia clínica','Educación','Productividad','Inteligencia artificial','Experiencias interactivas'];
+const ST={uso:['En uso','s-uso'],pro:['Piloto','s-pro'],val:['En validación','s-val'],per:['Laboratorio interno','s-per']};
+const P=[
+ {n:'Safeverse',a:[0,1,5],s:'uso',big:1,k:'App web instalable (PWA) · v5.2',d:'Evaluación del movimiento con la cámara del celular, para clínica, deporte y entrenamiento. Sigue a la persona con MediaPipe Pose, mide postura, ángulos y velocidad angular, y entrega un reporte clínico en PDF, CSV o JSON. Todo el análisis ocurre en el dispositivo.',b:['Postura y plomada','Goniometría 2D','Salto','Oscilación postural','Sit to Stand','Timed Up and Go','Login con Supabase'],note:'Evolución de Plomada, nuestro primer prototipo de análisis postural.'},
+ {n:'Predictor mano-muñeca y codo',a:[0,2,5],s:'val',k:'Prototipo web',d:'Estima la probabilidad de 19 diagnósticos frecuentes de mano-muñeca y codo-antebrazo con razones de verosimilitud de la literatura, y sugiere qué evaluar a continuación.',b:['Motor bayesiano','Base de conocimiento revisable','Tests'],r:'predictor-mano-codo'},
+ {n:'Paciente simulado XR',a:[1,2],s:'pro',k:'Web 3D · Meta Quest · AR en Android',d:'Casos clínicos en 3D: una anafilaxia que empeora en tiempo real y una rodilla de futbolista que se razona en cinco etapas, de la anamnesis a la conducta.',b:['WebXR','Realidad virtual','Realidad aumentada','Pauta con tiempos'],r:'paciente-XR-simulado'},
+ {n:'KIN-Bot',a:[2,5],s:'pro',k:'App web con IA (Next.js)',d:'Paciente simulado conversacional, tutor de razonamiento clínico y evaluación neuromusculoesquelética para docencia en kinesiología, con feedback y nota orientativa.',b:['IA conversacional','Streaming','Exportar a PDF'],r:'chatbot'},
+ {n:'HEEY!! Arriendo de boxes',a:[0,4],s:'pro',k:'Marketplace web · v3.4',d:'Las clínicas publican boxes y consultorios; los profesionales de la salud postulan, reservan y pagan por horas, jornadas o días.',b:['Firebase','Reglas de seguridad','Correos automáticos','Chat de reservas']},
+ {n:'HEEY Pro',a:[0],s:'val',k:'Apps web paciente y profesional',d:'Atención de salud a demanda, al estilo de las apps de transporte: el paciente pide atención en consulta, domicilio o teleconsulta y compara ofertas de profesionales verificados.',b:['Matching en vivo','Verificación de títulos','Pago simulado']},
+ {n:'Corrector de pruebas escritas',a:[3],s:'uso',k:'Un solo archivo HTML, funciona sin internet',d:'Corrige pruebas desde una foto de la hoja de respuestas: genera la hoja imprimible, lee las burbujas, compara con la pauta y calcula la nota con la escala chilena.',b:['Visión por computador','Análisis por pregunta','Exporta a Excel'],r:'Corrector-de-pruebas-escritas'},
+ {n:'Asistente de reuniones',a:[4,5],s:'pro',k:'App de escritorio (Windows, Mac, Linux)',d:'Revisa tu calendario, manda un bot a las reuniones que no necesitan tu presencia y te envía un resumen con decisiones, tareas y si la reunión pudo ser un correo.',b:['Google Calendar','Transcripción','Resúmenes con IA'],r:'asistente-reuniones'},
+ {n:'Juegos educativos interactivos',a:[3,6],s:'per',k:'Juegos web para tablet, celular y computador',d:'Colección de siete juegos co-diseñados con niños y desarrollados con apoyo de IA: lectoescritura con voz, laberintos, aventuras en 3D y una experiencia de realidad aumentada. Funcionan en el navegador, sin instalación.',b:['3D en el navegador','Lectoescritura','Realidad aumentada','Co-diseño con usuarios'],f:'Demo disponible a solicitud'},
+ {n:'Portal de comunidad',a:[6],s:'per',k:'Sitio web temático',d:'Sitio web con identidad visual propia para una comunidad de jugadores de cartas coleccionables: presentación del grupo y contenido para sus integrantes.',b:['Diseño web','Identidad visual','Comunidad'],f:'Demo disponible a solicitud'}
+];
+const CAPS=[['Visión por computador','Estimación de pose con MediaPipe y lectura de hojas por foto'],['IA aplicada','Chatbots clínicos, tutores y resúmenes automáticos'],['Realidad extendida','Simulaciones en 3D, visores VR y realidad aumentada'],['Apps instalables','PWA que funcionan en el celular, incluso sin conexión'],['Plataformas y marketplaces','Cuentas, pagos, verificación y paneles de administración'],['Datos y backend','Supabase, Firebase, reglas de seguridad y paneles de uso'],['Modelos clínicos','Motores bayesianos y procesamiento de señales'],['Escritorio','Apps para Windows, Mac y Linux']];
+
+/* hero drawing */
+const g=document.getElementById('grid');let gl='';for(let i=1;i<10;i++)gl+=`<line x1="${i*50}" y1="0" x2="${i*50}" y2="510"/>`+`<line x1="0" y1="${i*51}" x2="500" y2="${i*51}"/>`;g.innerHTML=gl;
+const J=[[330,105],[160,210],[340,330],[162,435]];
+document.getElementById('joints').innerHTML=J.map((p,i)=>`<g class="joint" style="animation-delay:${.6+i*.35}s"><circle cx="${p[0]}" cy="${p[1]}" r="17" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#25DE9C"/></g>`).join('');
+const L=[[330,105,380,70,'Salud y deporte'],[160,210,40,300,'Docencia'],[340,330,370,250,'Educación'],[162,435,240,488,'IA aplicada']];
+document.getElementById('labels').innerHTML=L.map((l,i)=>`<g class="joint" style="animation-delay:${1+i*.35}s"><line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]-5}" stroke="var(--soft)" stroke-width="1.5"/><rect x="${l[2]-6}" y="${l[3]-24}" width="${l[4].length*9+20}" height="30" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="${l[2]+4}" y="${l[3]-4}">${l[4]}</text></g>`).join('');
+
+/* facts */
+document.getElementById('facts').innerHTML=[[P.length,'proyectos activos'],[AREAS.length,'líneas de trabajo'],[P.filter(p=>p.s==='uso').length,'herramientas en uso']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+
+/* catalog */
+let cur=-1;
+const chips=document.getElementById('chips'),list=document.getElementById('list');
+function renderChips(){chips.innerHTML=[[-1,'Todos',P.length],...AREAS.map((a,i)=>[i,a,P.filter(p=>p.a.includes(i)).length])].map(c=>`<button class="chip" type="button" data-i="${c[0]}" aria-pressed="${c[0]===cur}">${esc(c[1])}<span>${c[2]}</span></button>`).join('')}
+function renderList(){
+ const items=P.filter(p=>cur<0||p.a.includes(cur));
+ list.innerHTML=items.length?items.map(p=>{const s=ST[p.s];return `<article class="proj${p.big&&cur<=0?' big':''}">
+  <span class="status ${s[1]}"><i></i>${s[0]}</span>
+  <h3>${esc(p.n)}</h3><div class="meta">${esc(p.k)}</div>
+  <p>${esc(p.d)}</p>
+  <ul class="bits">${p.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  ${p.note?`<p style="font-size:15px">${esc(p.note)}</p>`:''}
+  <div class="foot"><span class="meta">Demo disponible a solicitud</span></div>
+ </article>`}).join(''):'<p class="empty">No hay proyectos en esta línea todavía.</p>';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=+b.dataset.i;renderChips();renderList();try{localStorage.setItem('svl-area',cur)}catch(_){}});
+try{const v=localStorage.getItem('svl-area');if(v!==null&&+v>=-1&&+v<AREAS.length)cur=+v}catch(_){}
+renderChips();renderList();
+document.getElementById('caps').innerHTML=CAPS.map(c=>`<div class="cap"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+const SVC=[
+ ['Asistentes y chatbots especializados','Asistentes configurados con el conocimiento de tu área: tutores, pacientes simulados, atención de consultas internas. Con historial, respuestas en tiempo real y exportación.','KIN-Bot'],
+ ['Automatización con agentes','Flujos que deciden y actúan solos: revisan calendarios, correos o documentos, ejecutan tareas y entregan un resumen accionable.','Asistente de reuniones'],
+ ['Visión por computador','Modelos que interpretan imágenes y video: estimación de pose y medición de ángulos, lectura automática de formularios y hojas de respuesta.','Safeverse · Corrector de pruebas'],
+ ['Modelos de apoyo a la decisión','Motores probabilísticos y predictivos que ordenan hipótesis y sugieren el siguiente paso, con su base de conocimiento revisable por expertos.','Predictor mano-muñeca y codo'],
+ ['Integración de modelos de lenguaje','Conectamos modelos como GPT o Claude a tus sistemas y datos, eligiendo proveedor, controlando costos y protegiendo la información sensible.','Consultoría para tu organización'],
+ ['Prototipado acelerado con IA','Usamos IA en nuestro propio proceso de desarrollo para pasar de la idea a un prototipo funcional en días, no en meses.','Juegos educativos interactivos']
+];
+document.getElementById('svc').innerHTML=SVC.map(v=>`<div><h3>${v[0]}</h3><p>${v[1]}</p><span class="use"><b>Aplicado en</b>${v[2]}</span></div>`).join('');
+/* contact */
+const form=document.getElementById('form'),err=document.getElementById('err'),out=document.getElementById('out'),outText=document.getElementById('outText');
+form.addEventListener('submit',e=>{e.preventDefault();
+ const f=Object.fromEntries(new FormData(form));
+ if(!f.name.trim())return err.textContent='Escribe tu nombre.',form.name.focus();
+ if(!/^\S+@\S+\.\S+$/.test(f.mail))return err.textContent='Escribe un correo válido, por ejemplo nombre@dominio.cl.',form.mail.focus();
+ if(f.msg.trim().length<10)return err.textContent='Cuéntanos un poco más sobre tu idea (al menos 10 caracteres).',form.msg.focus();
+ err.textContent='';
+ outText.textContent=`Hola, equipo de Safeverse Lab:\n\nSoy ${f.name.trim()} (${f.mail.trim()}). Me interesa un proyecto de ${f.type.toLowerCase()}.\n\n${f.msg.trim()}`;
+ document.getElementById('mail').href='mailto:contacto@safeverse-lab.app?subject='+encodeURIComponent('Proyecto de '+f.type.toLowerCase()+' · '+f.name.trim())+'&body='+encodeURIComponent(outText.textContent);
+ out.classList.add('on');out.scrollIntoView({block:'nearest'});
+});
+document.getElementById('copy').addEventListener('click',async()=>{const c=document.getElementById('copied');try{await navigator.clipboard.writeText(outText.textContent);c.textContent='Mensaje copiado.'}catch(_){c.textContent='No se pudo copiar: selecciona el texto y cópialo a mano.'}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.safeverse-lab.app" }], "destination": "https://safeverse-lab.app/:path*", "permanent": true }
+  ]
+}
